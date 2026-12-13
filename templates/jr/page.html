@@ -74,7 +74,7 @@
   var seen=false,sw=false;
   try{seen=sessionStorage.getItem('jrSeen')==='1';sw=sessionStorage.getItem('jrSwitch')==='1';sessionStorage.removeItem('jrSwitch');}catch(e){}
   if(sw||reduce)L.classList.add('quick');
-  var MIN=reduce?300:(seen?1000:2400), t0=performance.now(), shown=0, goal=8, done=0, need=3;
+  var MIN=reduce?300:(seen?700:1600), t0=performance.now(), shown=0, goal=8, done=0, need=3;
   /* rolling digits: three columns of 0-9 */
   var cols=[];for(var c=0;c<3;c++){var col=D.createElement('span');col.className='dg';var strip=D.createElement('span');
     for(var d=0;d<10;d++){var n=D.createElement('i');n.textContent=d;strip.appendChild(n);}col.appendChild(strip);NUM.appendChild(col);cols.push(strip);}
@@ -91,13 +91,13 @@
   function frame(now){
     if(sw||reduce){if(done>=need&&!finished){finished=true;clearTimeout(hard);fade();}else if(!finished)requestAnimationFrame(frame);return;}
     var cap=Math.min(100,(now-t0)/MIN*100), target=Math.min(goal,cap);
-    shown+=(target-shown)*0.07; if(target-shown<0.4&&target>=100)shown=100;
+    shown+=(target-shown)*0.1; if(target-shown<0.4&&target>=100)shown=100;
     var v=Math.round(shown);
     if(v!==lastV){lastV=v;digits(v);}
     W.style.transform='translate3d(0,'+(100-shown*1.05)+'%,0)';
     SL.style.transform=SR.style.transform='scaleX('+(shown/100)+')';
     var nm=shown>92?2:shown>48?1:0; if(nm!==mi)say(nm);
-    if(shown>=100&&done>=need&&!finished){finished=true;clearTimeout(hard);setTimeout(seal,260);return;}
+    if(shown>=100&&done>=need&&!finished){finished=true;clearTimeout(hard);setTimeout(seal,140);return;}
     requestAnimationFrame(frame);
   }
   function ready(){
@@ -107,7 +107,7 @@
   }
   function fade(){ready();L.classList.add('gone');setTimeout(function(){L.remove();},700);}
   /* beat two: the line flares, the details step away, light runs across the logo */
-  function seal(){L.classList.add('seal');setTimeout(open,720);}
+  function seal(){L.classList.add('seal');setTimeout(open,480);}
   /* beat three: the halves part along the line and the logo lands on the nav logo */
   function open(){
     var t=D.querySelector('.brand .logo-w')||D.querySelector('.brand img');
@@ -117,7 +117,7 @@
     H.classList.add('ld-fly');
     L.classList.add('open');
     ready();
-    setTimeout(function(){H.classList.remove('ld-fly');L.remove();},1350);
+    setTimeout(function(){H.classList.remove('ld-fly');L.remove();},1080);
   }
   requestAnimationFrame(frame);
 })();

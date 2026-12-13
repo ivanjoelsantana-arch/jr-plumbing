@@ -130,7 +130,7 @@ nav.solid .brand img{width:50px;height:50px}
 #loader{position:fixed;inset:0;z-index:9996;--w:min(190px,42vw);--ld-ease:cubic-bezier(.76,0,.24,1);pointer-events:none}
 html.is-loading #loader{pointer-events:auto}
 /* the two halves share one continuous background, so the split line is invisible until it opens */
-.ld-half{position:absolute;left:0;right:0;height:50.2%;overflow:hidden;will-change:transform;transition:transform 1.25s var(--ld-ease)}
+.ld-half{position:absolute;left:0;right:0;height:50.2%;overflow:hidden;will-change:transform;transition:transform 1s var(--ld-ease)}
 .ld-top{top:0}.ld-bot{bottom:0}
 .ld-bg{position:absolute;left:0;right:0;height:199.2%;background:
   radial-gradient(28% 34% at 50% 50%,color-mix(in oklch,var(--brand) 30%,transparent),transparent 72%),
@@ -159,14 +159,14 @@ html.is-loading #loader{pointer-events:auto}
 
 /* editorial details in the corners */
 .ld-corner{position:absolute;overflow:hidden;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in oklch,var(--ink) 58%,transparent);white-space:nowrap}
-.ld-corner>span{display:inline-flex;align-items:center;gap:12px;transition:transform .7s var(--ld-ease),opacity .5s}
+ld-corner>span{display:inline-flex;align-items:center;gap:12px;transition:transform .5s var(--ld-ease),opacity .5s}
 .ld-tl{left:var(--pad);top:30px}.ld-tr{right:var(--pad);top:30px;font-variant-numeric:tabular-nums}
 .ld-bl{left:var(--pad);bottom:36px;color:color-mix(in oklch,var(--ink) 78%,transparent)}
 #ldMsg{display:inline-block}
 #ldMsg.in{animation:ldMsg .6s var(--ease) both}
 @keyframes ldMsg{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
 .ld-count{position:absolute;right:var(--pad);bottom:22px;display:flex;align-items:flex-start;gap:10px;color:var(--ink);overflow:hidden}
-.ld-num{display:flex;font-family:var(--disp);font-stretch:112%;font-weight:700;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:transform .7s var(--ld-ease)}
+.ld-num{display:flex;font-family:var(--disp);font-stretch:112%;font-weight:700;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:transform .5s var(--ld-ease)}
 .dg{display:block;height:1em;overflow:hidden}
 .dg>span{display:flex;flex-direction:column;transition:transform .55s var(--ease);will-change:transform}
 .dg:last-child>span{transition-duration:.16s}
@@ -178,7 +178,7 @@ html.is-loading #loader{pointer-events:auto}
 #loader.seal .ld-count small{opacity:0}
 
 /* the logo: water rises inside the real JR mark */
-.ld-logo{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/2);width:var(--w);aspect-ratio:1;transform-origin:50% 50%;will-change:transform;transition:transform 1.2s var(--ld-ease)}
+.ld-logo{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/2);width:var(--w);aspect-ratio:1;transform-origin:50% 50%;will-change:transform;transition:transform .95s var(--ld-ease)}
 .ld-logo::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--brand) 34%,transparent),transparent);transition:opacity .6s}
 #loader.open .ld-logo::before{opacity:0}
 .ld-ghost,.ld-fill,.ld-white,.ld-shine{position:absolute;inset:0;-webkit-mask:url(logo-white.png) center/contain no-repeat;mask:url(logo-white.png) center/contain no-repeat}
@@ -193,10 +193,10 @@ html.is-loading #loader{pointer-events:auto}
 .bub{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid color-mix(in oklch,var(--on-brand) 78%,transparent);animation:bub var(--d) var(--dl,0s) ease-in infinite;opacity:0}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-220px) translateX(8px);opacity:0}}
 /* in flight the water turns to the white nav logo it lands on */
-.ld-white{background:oklch(0.986 0.005 240);opacity:0;transition:opacity .7s .25s}
+.ld-white{background:oklch(0.986 0.005 240);opacity:0;transition:opacity .55s .18s}
 #loader.open .ld-white{opacity:1}
 .ld-shine{background:linear-gradient(105deg,transparent 38%,color-mix(in oklch,var(--on-brand) 85%,transparent) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;opacity:0}
-#loader.seal .ld-shine{animation:shine 1s cubic-bezier(.45,0,.2,1) forwards}
+#loader.seal .ld-shine{animation:shine .7s cubic-bezier(.45,0,.2,1) forwards}
 @keyframes shine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-40% 0}}
 
 /* quick fade: language switch and reduced motion */
@@ -206,10 +206,10 @@ html.is-loading #loader{pointer-events:auto}
 
 /* the page underneath: the hero settles as the halves open, and the nav logo waits for the flying one */
 html.is-loading .hero-pin{transform:scale(1.06)}
-.hero-pin{transition:transform 1.7s var(--ease)}
+.hero-pin{transition:transform 1.4s var(--ease)}
 html.ld-fly .brand img{visibility:hidden}
 html.is-loading nav .nl,html.is-loading nav .nr{opacity:0;transform:translateY(-10px)}
-nav .nl,nav .nr{transition:opacity .9s .5s,transform 1.1s .5s var(--ease)}
+nav .nl,nav .nr{transition:opacity .8s .4s,transform 1s .4s var(--ease)}
 .ld-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent);animation:ping 1.6s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 
