@@ -7,7 +7,7 @@ import fr from './copy/fr.mjs';
 export default {
   slug: 'jr-plumbing',
   template: 'jr',
-  siteUrl: 'https://jr-plumbing.vercel.app/', // change to https://www.jrplumbing.ca/ if this replaces their current site
+  siteUrl: 'https://jr-plumbing-nb.vercel.app/', // change to https://www.jrplumbing.ca/ if this replaces their current site
 
   biz: {
     name: 'JR Plomberie · JR Plumbing',
