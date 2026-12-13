@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="{{t.meta.lang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--@LANGJS-->
+<title>{{t.meta.title}}</title>
+<meta name="description" content="{{t.meta.description}}">
+<meta name="theme-color" content="rgb(244,247,250)">
+<link rel="icon" type="image/png" href="{{base}}assets/logo-color.png">
+<!--@HREFLANG-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{t.meta.ogLocale}}">
+<meta property="og:title" content="{{t.meta.title}}">
+<meta property="og:description" content="{{t.meta.description}}">
+<meta property="og:image" content="{{ogImage}}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,100..125,400..800;1,100..125,400..800&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="{{base}}assets/hero-van.webp">
+<link rel="preload" as="image" href="{{base}}assets/logo-white.png">
+<link rel="stylesheet" href="{{base}}_shared/premium2.css">
+<link rel="stylesheet" href="{{base}}assets/site.css">
+<script type="application/ld+json">{{schema}}</script>
+<script>document.documentElement.classList.add('js','is-loading');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="star" viewBox="0 0 20 20"><path d="M10 1.6l2.47 5.36 5.86.66-4.37 3.98 1.2 5.78L10 14.46l-5.16 2.92 1.2-5.78L1.67 7.62l5.86-.66z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.3 6.6 11.9 6.9 12.2a.85.85 0 0 0 1.2 0c.3-.3 6.9-6.9 6.9-12.2A7.5 7.5 0 0 0 12 2zm0 10.4a2.9 2.9 0 1 1 0-5.8 2.9 2.9 0 0 1 0 5.8z"/></symbol>
+  <symbol id="route" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l9 9-9 9-9-9 9-9zM9.5 13.5v-2a1.5 1.5 0 0 1 1.5-1.5h4m-2-2l2 2-2 2"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="drop" viewBox="0 0 20 20"><path d="M10 2.2c3.2 4.1 5.2 7 5.2 9.6a5.2 5.2 0 1 1-10.4 0c0-2.6 2-5.5 5.2-9.6z"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="miss" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 4l6 6m0-5v5H5M14 14l6 6m0-6l-6 6"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <!-- Google "G" mark, in Google's own colours -->
+  <symbol id="glogo" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></symbol>
+</svg>
+
+<!-- ============ LOADER: the logo fills with water while the line is pressure-tested ============ -->
+<div id="loader" aria-hidden="true">
+  <div class="ld-grid"></div>
+  <div class="ld-stage">
+    <div class="ld-logo">
+      <div class="ld-ghost"></div>
+      <div class="ld-fill">
+        <div class="ld-water" id="ldWater">
+          <svg class="ld-wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path class="w1" d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0Z"/><path class="w2" d="M0 34 Q150 10 300 34 T600 34 T900 34 T1200 34 V60 H0Z"/></svg>
+          <i class="bub" style="--x:22%;--d:2.6s;--s:7px"></i><i class="bub" style="--x:48%;--d:3.4s;--s:5px;--dl:.8s"></i><i class="bub" style="--x:71%;--d:2.9s;--s:6px;--dl:1.4s"></i><i class="bub" style="--x:36%;--d:3.8s;--s:4px;--dl:2s"></i><i class="bub" style="--x:62%;--d:3.1s;--s:8px;--dl:.3s"></i>
+        </div>
+      </div>
+      <div class="ld-shine"></div>
+    </div>
+    <div class="ld-gauge">
+      <svg viewBox="0 0 200 120" class="ld-dial">
+        <path class="arc-bg" d="M42.84 111 A66 66 0 1 1 157.16 111"/>
+        <path class="arc-fg" id="ldArc" d="M42.84 111 A66 66 0 1 1 157.16 111"/>
+        <g class="ticks" id="ldTicks"></g>
+        <g id="ldNeedle" class="needle"><line x1="100" y1="78" x2="100" y2="26"/><circle cx="100" cy="78" r="5.5"/></g>
+      </svg>
+      <div class="ld-read"><span id="ldNum">000</span><small>PSI</small></div>
+    </div>
+    <div class="ld-cap"><span class="ld-dot"></span><span id="ldMsg">{{t.ui.loader.0}}</span></div>
+  </div>
+  <svg class="ld-edge" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 0 H1440 V40 C1200 110 960 110 720 60 C480 10 240 10 0 70 Z"/><path class="ld-line" d="M1440 40 C1200 110 960 110 720 60 C480 10 240 10 0 70"/></svg>
+</div>
+<script>
+/* Loader runs inline so it animates before the CDN scripts arrive. After a language switch it is a quick fade. */
+(function(){
+  var D=document,L=D.getElementById('loader'),W=D.getElementById('ldWater'),N=D.getElementById('ldNum'),
+      ND=D.getElementById('ldNeedle'),ARC=D.getElementById('ldArc'),T=D.getElementById('ldTicks'),M=D.getElementById('ldMsg');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen=false,sw=false;
+  try{seen=sessionStorage.getItem('jrSeen')==='1';sw=sessionStorage.getItem('jrSwitch')==='1';sessionStorage.removeItem('jrSwitch');}catch(e){}
+  if(sw)L.classList.add('quick');
+  var MIN=reduce?300:(seen?1100:2600), t0=performance.now(), shown=0, goal=8, done=0, need=3;
+  // gauge ticks (240 degree sweep)
+  for(var i=0;i<=20;i++){var a=(150+i*12)*Math.PI/180,r1=i%5?54:49,r2=59;var l=D.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',100+Math.cos(a)*r1);l.setAttribute('y1',78+Math.sin(a)*r1);l.setAttribute('x2',100+Math.cos(a)*r2);l.setAttribute('y2',78+Math.sin(a)*r2);
+    if(i%5===0)l.setAttribute('class','maj');T.appendChild(l);}
+  var len=ARC.getTotalLength?ARC.getTotalLength():400;ARC.style.strokeDasharray=len;ARC.style.strokeDashoffset=len;
+  function tick(){done++;goal=Math.max(goal,8+done/need*92);}
+  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(tick);else tick();
+  var im=new Image();im.onload=im.onerror=tick;im.src='{{base}}assets/hero-van.webp';
+  if(D.readyState!=='loading')tick();else D.addEventListener('DOMContentLoaded',tick);
+  var hard=setTimeout(function(){done=need;goal=100;},7000);
+  var msgs={{loaderJSON}},mi=0;
+  var finished=false;
+  function frame(now){
+    if(sw){if(done>=need&&!finished){finished=true;clearTimeout(hard);exit();}else if(!finished)requestAnimationFrame(frame);return;}
+    var cap=Math.min(100,(now-t0)/MIN*100), target=Math.min(goal,cap);
+    shown+= (target-shown)*0.075; if(target-shown<0.4&&target>=100)shown=100;
+    var v=Math.round(shown);
+    N.textContent=(v<10?'00':v<100?'0':'')+v;
+    W.style.transform='translate3d(0,'+(100-shown*1.04)+'%,0)';
+    ND.style.transform='rotate('+(-120+shown*2.4)+'deg)';
+    ARC.style.strokeDashoffset=len*(1-shown/100);
+    var nm=shown>92?2:shown>48?1:0; if(nm!==mi){mi=nm;M.textContent=msgs[mi];}
+    if(shown>=100&&done>=need&&!finished){finished=true;clearTimeout(hard);setTimeout(exit,reduce?0:380);return;}
+    requestAnimationFrame(frame);
+  }
+  function exit(){
+    try{sessionStorage.setItem('jrSeen','1');}catch(e){}
+    L.classList.add('exit');
+    D.documentElement.classList.remove('is-loading');
+    window.__jrReady=true; D.dispatchEvent(new Event('jr:ready'));
+    setTimeout(function(){L.remove();},(reduce||sw)?700:1500);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<nav id="nav" class="dark">
+  <a class="brand" href="#top" aria-label="{{t.ui.backTop}}"><img class="logo-c" src="{{base}}assets/logo-color.png" alt="JR Plomberie · JR Plumbing" width="60" height="60"><img class="logo-w" src="{{base}}assets/logo-white.png" alt="" width="60" height="60"></a>
+  <div class="nl"><a href="#services">{{t.ui.nav.services}}</a><a href="#questions">{{t.ui.nav.questions}}</a><a href="#work">{{t.ui.nav.work}}</a><a href="#reviews">{{t.ui.nav.reviews}}</a><a href="#contact">{{t.ui.nav.contact}}</a></div>
+  <div class="nr">
+    <div class="lang" role="group" aria-label="{{t.ui.langLabel}}"><!--@LANG--></div>
+    <a class="ncta" href="tel:{{biz.serviceTel}}" aria-label="{{t.ui.callService}} {{biz.service}}" data-magnetic><svg aria-hidden="true"><use href="#phone"/></svg><span>{{biz.service}}</span></a>
+  </div>
+</nav>
+
+<!-- ============ HERO: deep navy, hues and grid; the van card opens to full-bleed as you scroll ============ -->
+<header class="hero dark" id="top">
+  <div class="hero-pin">
+    <div class="hero-media" id="heroMedia"><img id="heroImg" src="{{base}}assets/hero-van.webp" alt="{{t.ui.heroAlt}}" width="2200" height="1375" fetchpriority="high"><div class="hero-chip" id="heroChip"><span class="ld-dot"></span>{{t.ui.chip}}</div></div>
+    <div class="hero-shade" id="heroShade"></div>
+    <div class="hero-copy" id="heroCopy">
+      <div class="eye hx">{{t.hero.eye}}</div>
+      <h1 class="h1 hx" id="heroH1">{{t.hero.h1}}</h1>
+      <p class="lede hx">{{t.hero.lede}}</p>
+      <div class="ctas hx">
+        <a class="btn btn-solid" href="tel:{{biz.serviceTel}}" data-magnetic><svg><use href="#phone"/></svg>{{t.ui.callService}}<span>{{biz.service}}</span></a>
+        <a class="btn btn-ghost" href="sms:{{biz.quoteTel}}" data-magnetic><svg><use href="#chat"/></svg>{{t.ui.textQuote}}<span>{{biz.quote}}</span></a>
+      </div>
+      <a class="rating hx" href="#reviews"><svg class="g" aria-hidden="true"><use href="#glogo"/></svg><span class="stars">{{stars}}</span><b>{{t.ui.rating}}</b> {{t.ui.onGoogle}}<i></i>{{biz.reviews}} {{t.ui.reviewsWord}}</a>
+    </div>
+    <div class="hero-caps">
+      <!--@CAPS-->
+    </div>
+    <div class="hero-hint" id="heroHint"><span></span>{{t.ui.scroll}}</div>
+  </div>
+</header>
+
+<section class="marquee" aria-label="{{t.ui.marqueeLabel}}"><div class="mq-track"><!--@MARQUEE--></div></section>
+
+<!-- ============ PAIN: the morning every homeowner knows ============ -->
+<section class="pain blk" id="why">
+  <svg class="pipes" viewBox="0 0 800 560" aria-hidden="true">
+    <defs><g id="pipeRuns"><path d="M800 110H526A46 46 0 0 0 480 156V318A46 46 0 0 1 434 364H170"/><path d="M640 110V0"/><path d="M600 560V476A46 46 0 0 1 646 430H800"/><path d="M480 240H330A36 36 0 0 0 294 276V560"/></g></defs>
+    <use href="#pipeRuns" class="out"/><use href="#pipeRuns" class="in"/>
+    <g class="j"><rect x="712" y="96" width="16" height="28" rx="3"/><rect x="466" y="272" width="28" height="16" rx="3"/><rect x="292" y="350" width="16" height="28" rx="3"/><rect x="280" y="462" width="28" height="16" rx="3"/><rect x="722" y="416" width="16" height="28" rx="3"/><rect x="156" y="346" width="14" height="36" rx="3"/><rect x="400" y="226" width="16" height="28" rx="3"/></g>
+    <g class="v"><circle cx="640" cy="46" r="20"/><path d="M620 46h40M640 26v40"/></g>
+  </svg>
+  <div class="wrap pain-grid">
+    <div class="pain-copy">
+      <div class="k" data-reveal>{{t.pain.k}}</div>
+      <h2 class="h2" data-lines>{{t.pain.h}}</h2>
+      <p class="body" data-reveal>{{t.pain.p}}</p>
+      <p class="turn" data-reveal>{{t.pain.turn}}</p>
+    </div>
+    <div class="calllog" id="callLog">
+      <div class="cl-head"><span>{{t.ui.logHead}}</span><span>{{t.ui.logWhen}}</span></div>
+      <!--@CALLLOG-->
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT: the promise, over a real JR rough-in toned JR blue ============ -->
+<section class="statement blk dark">
+  <div class="st-media" aria-hidden="true"><img id="stImg" src="{{base}}assets/bg-rough-in.webp" alt="" loading="lazy"></div>
+  <div class="wrap"><h2 class="big-line" data-lines>{{t.thesis}}</h2></div>
+</section>
+
+<!-- ============ PROCESS: water flows through the pipe as you scroll ============ -->
+<section class="steps blk" id="process">
+  <div class="wrap">
+    <div class="k center" data-reveal>{{t.steps.k}}</div>
+    <div class="pipe" id="pipe"><div class="pipe-fill" id="pipeFill"></div></div>
+    <div class="step-grid"><!--@STEPS--></div>
+  </div>
+</section>
+
+<!-- ============ SERVICES: hover a row, see the real job ============ -->
+<section class="services blk" id="services">
+  <div class="sv-bg" aria-hidden="true"><img src="{{base}}assets/bg-pump.webp" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="sv-head"><div class="k" data-reveal>{{t.services.k}}</div><h2 class="h2" data-lines>{{t.services.h}}</h2></div>
+    <ul class="sv-list" id="svList"><!--@SERVICES--></ul>
+  </div>
+</section>
+
+<!-- ============ OBJECTIONS: the worries, answered before the proof ============ -->
+<section class="obj blk" id="questions">
+  <div class="wrap obj-grid">
+    <div class="obj-side"><div class="obj-sticky">
+      <div class="k" data-reveal>{{t.objections.k}}</div>
+      <h2 class="h2 obj-h" data-lines>{{t.objections.h}}</h2>
+      <p class="body" data-reveal>{{t.objections.p}}</p>
+      <a class="btn btn-solid sm" href="tel:{{biz.serviceTel}}" data-magnetic data-reveal><svg><use href="#phone"/></svg>{{t.ui.stillUnsure}}<span>{{biz.service}}</span></a>
+    </div></div>
+    <div class="obj-list" id="objList"><!--@OBJECTIONS--></div>
+  </div>
+</section>
+
+<!-- ============ WORK: horizontal pan through real jobs ============ -->
+<section class="work blk" id="work">
+  <div class="wrap work-head"><div class="k" data-reveal>{{t.gallery.k}}</div><h2 class="h2" data-lines>{{t.gallery.h}}</h2></div>
+  <div class="hpan" id="hpan"><div class="hpan-sticky"><div class="htrack" id="htrack"><!--@GALLERY--></div><div class="hprog"><i id="hprog"></i></div></div></div>
+</section>
+
+<!-- ============ BEFORE / AFTER ============ -->
+<section class="ba blk">
+  <div class="wrap ba-grid">
+    <div class="ba-copy"><div class="k" data-reveal>{{t.beforeAfter.k}}</div><h2 class="h2" data-lines>{{t.beforeAfter.h}}</h2><p class="body" data-reveal>{{t.beforeAfter.p}}</p></div>
+    <div class="ba-frame" id="ba" data-reveal>
+      <img class="ba-img" src="{{base}}assets/well-before.webp" alt="{{t.ui.baBeforeAlt}}" loading="lazy">
+      <div class="ba-after" id="baAfter"><img src="{{base}}assets/well-after.webp" alt="{{t.ui.baAfterAlt}}" loading="lazy"></div>
+      <div class="ba-line" id="baLine"><span class="ba-knob"><i></i><i></i></span></div>
+      <span class="ba-tag l">{{t.ui.baBefore}}</span><span class="ba-tag r">{{t.ui.baAfter}}</span>
+      <input type="range" min="0" max="100" value="50" step="0.1" id="baRange" aria-label="{{t.ui.baAria}}">
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS: one row, auto-rotating, draggable ============ -->
+<section class="reviews blk" id="reviews">
+  <div class="wrap rv-head">
+    <div><div class="k" data-reveal>{{t.reviews.k}}</div><h2 class="h2" data-lines>{{t.reviews.h}}</h2></div>
+    <div class="rv-score" data-reveal><b>{{t.ui.rating}}</b><span class="rv-sc"><span class="stars">{{stars}}</span><svg class="rv-g" role="img" aria-label="Google"><use href="#glogo"/></svg></span><small>{{t.ui.rvScore}}</small></div>
+  </div>
+  <div class="rv-rows" id="rvRows">
+    <div class="rv-row" data-dir="-1"><div class="rv-track"><!--@REVIEWS--></div></div>
+  </div>
+  <p class="wrap rv-note">{{t.ui.rvNote}}</p>
+</section>
+
+<!-- ============ AREA ============ -->
+<section class="area blk" id="area">
+  <div class="area-media"><img id="areaImg" src="{{base}}assets/van-sea.webp" alt="{{t.ui.areaAlt}}" loading="lazy"></div>
+  <div class="wrap area-in">
+    <div class="area-copy">
+      <div class="k" data-reveal>{{t.area.k}}</div>
+      <h2 class="h2" data-lines>{{t.area.h}}</h2>
+      <p class="body" data-reveal>{{t.area.p}}</p>
+      <figure class="area-quote" data-reveal><span class="stars">{{stars}}</span><blockquote>{{q0}}{{areaQuote}}{{q1}}</blockquote><figcaption>{{t.area.quote.n}} · {{areaCite}}</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CONTACT ============ -->
+<section class="cta blk dark" id="contact">
+  <div class="cta-bg" aria-hidden="true"><img src="{{base}}assets/bg-tech.webp" alt="" loading="lazy"></div>
+  <div class="wrap cta-grid">
+    <div class="cta-copy">
+      <div class="k" data-reveal>{{t.cta.k}}</div>
+      <h2 class="cta-h" data-lines>{{t.cta.h}}</h2>
+      <p class="body" data-reveal>{{t.cta.p}}</p>
+      <div class="cta-lines" data-reveal>
+        <a class="line" href="tel:{{biz.serviceTel}}"><small>{{t.ui.ctaService}}</small><b>{{biz.service}}</b><svg><use href="#phone"/></svg></a>
+        <a class="line" href="sms:{{biz.quoteTel}}"><small>{{t.ui.ctaQuote}}</small><b>{{biz.quote}}</b><svg><use href="#chat"/></svg></a>
+      </div>
+      <ul class="facts" data-reveal><li>{{t.ui.hours}}</li><li>{{t.ui.emergencies}}</li><li>{{t.ui.bilingual}}</li></ul>
+    </div>
+    <form class="txt lite" id="txtForm" data-reveal novalidate>
+      <div class="txt-head"><span class="ld-dot"></span>{{t.ui.formHead}}</div>
+      <label for="tMsg">{{t.ui.formMsg}}</label>
+      <textarea id="tMsg" rows="4" placeholder="{{t.ui.formMsgPh}}" required></textarea>
+      <div class="txt-row">
+        <div><label for="tName">{{t.ui.formName}}</label><input id="tName" autocomplete="name" placeholder="{{t.ui.formNamePh}}"></div>
+        <div><label for="tWhere">{{t.ui.formWhere}}</label><input id="tWhere" placeholder="{{t.ui.formWherePh}}"></div>
+      </div>
+      <div class="txt-actions">
+        <button type="submit" class="btn btn-solid" data-via="sms" data-magnetic><svg><use href="#chat"/></svg>{{t.ui.formSms}}</button>
+        <button type="submit" class="btn btn-ghost" data-via="email">{{t.ui.formEmail}}</button>
+      </div>
+      <p class="txt-note">{{t.ui.formNote}}</p>
+    </form>
+  </div>
+</section>
+
+<footer class="dark">
+  <canvas class="fparts" id="fparts" aria-hidden="true"></canvas>
+  <!-- ============ MAP: the shop on Smith St, toned to the site's navy ============ -->
+  <div class="wrap f-map" data-reveal>
+    <div class="map" id="map">
+      <iframe src="{{mapEmbed}}" title="{{t.ui.mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe>
+      <div class="map-tone" aria-hidden="true"></div>
+      <button class="map-hint" type="button" id="mapHint"><svg aria-hidden="true"><use href="#pin"/></svg>{{t.ui.mapHint}}</button>
+      <div class="map-card">
+        <img src="{{base}}assets/logo-white.png" alt="" width="56" height="56" loading="lazy">
+        <div class="k">{{t.ui.footFind}}</div>
+        <p class="map-addr">{{t.ui.addr1}}<br>{{t.ui.addr2}}</p>
+        <p class="map-meta">{{t.ui.hours}}<br>{{t.ui.footEmerg}}<br>{{t.ui.bilingual}}</p>
+        <div class="map-btns">
+          <a class="btn btn-solid" href="{{mapDir}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#route"/></svg>{{t.ui.mapDir}}</a>
+          <a class="map-open" href="{{mapOpen}}" target="_blank" rel="noopener">{{t.ui.mapOpen}}<svg aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap f-grid">
+    <div class="f-brand"><img src="{{base}}assets/logo-white.png" alt="JR Plomberie · JR Plumbing" width="96" height="96" loading="lazy"><p>{{t.ui.footBlurb}}</p></div>
+    <div><h4>{{t.ui.footCall}}</h4><a href="tel:{{biz.serviceTel}}">{{t.ui.footService}} · {{biz.service}}</a><a href="sms:{{biz.quoteTel}}">{{t.ui.footQuotes}} · {{biz.quote}}</a><a href="mailto:{{biz.email}}">{{biz.email}}</a></div>
+    <div><h4>{{t.ui.footHours}}</h4><p>{{t.ui.hours}}</p><p>{{t.ui.footEmerg}}</p></div>
+  </div>
+  <div class="f-big" aria-hidden="true">Plomberie<svg><use href="#drop"/></svg>Plumbing</div>
+  <div class="wrap f-bottom"><span>© 2026 JR Plomberie · JR Plumbing. {{t.ui.rights}}</span><a href="#top">{{t.ui.toTop}}</a></div>
+</footer>
+
+<div class="mbar" id="mbar"><a href="tel:{{biz.serviceTel}}"><svg><use href="#phone"/></svg>{{t.ui.mbarCall}}</a><a href="sms:{{biz.quoteTel}}"><svg><use href="#chat"/></svg>{{t.ui.mbarText}}</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/split-type@0.3.4/umd/index.min.js"></script>
+<script src="{{base}}_shared/premium2.js"></script>
+<script>window.JR={{jsJR}};</script>
+<script src="{{base}}assets/site.js"></script>
+</body>
+</html>

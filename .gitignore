@@ -1,0 +1,14 @@
+# build output (Vercel rebuilds it from source)
+dist/
+# render scratch; only JR's real photos are kept
+work/*
+!work/jr-plumbing/
+work/jr-plumbing/*
+!work/jr-plumbing/photos/
+# stock media for other kit templates, not used by this site
+stock/
+.env
+.env.local
+node_modules/
+.DS_Store
+.vercel
