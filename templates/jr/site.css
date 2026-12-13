@@ -126,52 +126,92 @@ nav.solid .brand img{width:50px;height:50px}
 .lang a:hover{color:var(--ink);background:color-mix(in oklch,var(--ink) 7%,transparent)}
 .lang a:focus-visible,.ncta:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
-/* ---------- loader: the logo fills with water while the line is pressure-tested ---------- */
-#loader{position:fixed;inset:0;z-index:9996;display:grid;place-items:center;color:var(--ink);background:
-  radial-gradient(34% 40% at 16% 16%,color-mix(in oklch,var(--sky) 52%,transparent),transparent 70%),
-  radial-gradient(30% 36% at 86% 58%,color-mix(in oklch,var(--peri) 40%,transparent),transparent 70%),
-  radial-gradient(70% 62% at 50% 42%,var(--bg3),var(--bg) 72%);
-  transition:transform 1.25s cubic-bezier(.77,0,.18,1)}
-#loader.exit{transform:translate3d(0,-118%,0)}
-#loader.quick{transition:opacity .55s ease}
-#loader.quick.exit{transform:none;opacity:0}
-#loader.quick .ld-gauge,#loader.quick .ld-cap{visibility:hidden}
-#loader.quick .ld-water{transform:translate3d(0,-6%,0)}
-.ld-grid{position:absolute;inset:0;background-image:linear-gradient(color-mix(in oklch,var(--brand) 9%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklch,var(--brand) 9%,transparent) 1px,transparent 1px);background-size:56px 56px;background-position:center;-webkit-mask-image:radial-gradient(52% 54% at 50% 48%,var(--ink) 10%,transparent 76%);mask-image:radial-gradient(52% 54% at 50% 48%,var(--ink) 10%,transparent 76%)}
-.ld-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;transition:opacity .5s,transform 1.25s cubic-bezier(.77,0,.18,1)}
-#loader.exit .ld-stage{opacity:0;transform:translateY(-40px) scale(.96)}
-#loader.quick.exit .ld-stage{transform:none}
-.ld-logo{position:relative;width:min(230px,52vw);aspect-ratio:1;filter:drop-shadow(0 24px 40px oklch(0.4 0.1 254 / .18))}
-.ld-ghost,.ld-fill,.ld-shine{position:absolute;inset:0;-webkit-mask:url(logo-white.png) center/contain no-repeat;mask:url(logo-white.png) center/contain no-repeat}
-.ld-ghost{background:color-mix(in oklch,var(--brand) 13%,transparent)}
+/* ---------- loader: a pressure test on deep navy, then the screen opens along the line ---------- */
+#loader{position:fixed;inset:0;z-index:9996;--w:min(190px,42vw);--ld-ease:cubic-bezier(.76,0,.24,1);pointer-events:none}
+html.is-loading #loader{pointer-events:auto}
+/* the two halves share one continuous background, so the split line is invisible until it opens */
+.ld-half{position:absolute;left:0;right:0;height:50.2%;overflow:hidden;will-change:transform;transition:transform 1.25s var(--ld-ease)}
+.ld-top{top:0}.ld-bot{bottom:0}
+.ld-bg{position:absolute;left:0;right:0;height:199.2%;background:
+  radial-gradient(28% 34% at 50% 50%,color-mix(in oklch,var(--brand) 30%,transparent),transparent 72%),
+  radial-gradient(38% 56% at 0% 0%,color-mix(in oklch,oklch(0.6 0.12 222) 20%,transparent),transparent 70%),
+  radial-gradient(40% 60% at 100% 100%,color-mix(in oklch,oklch(0.55 0.12 282) 18%,transparent),transparent 70%),
+  radial-gradient(70% 50% at 50% 120%,color-mix(in oklch,var(--brand) 26%,transparent),transparent 70%),
+  oklch(0.17 0.045 259)}
+.ld-top .ld-bg{top:0}.ld-bot .ld-bg{bottom:0}
+.ld-bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(color-mix(in oklch,var(--ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in oklch,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:56px 56px;background-position:center;-webkit-mask-image:radial-gradient(56% 56% at 50% 50%,var(--ink) 10%,transparent 78%);mask-image:radial-gradient(56% 56% at 50% 50%,var(--ink) 10%,transparent 78%)}
+/* light on the opening edges */
+.ld-half::before,.ld-half::after{content:"";position:absolute;left:0;right:0;opacity:0;pointer-events:none}
+.ld-half::after{height:1px;background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--accent) 70%,transparent) 22%,oklch(0.97 0.02 220) 50%,color-mix(in oklch,var(--accent) 70%,transparent) 78%,transparent);box-shadow:0 0 22px 2px color-mix(in oklch,var(--accent) 45%,transparent)}
+.ld-half::before{height:34vh;background:radial-gradient(60% 100% at 50% 100%,color-mix(in oklch,var(--accent) 16%,transparent),transparent 75%)}
+.ld-top::after{bottom:0}.ld-top::before{bottom:0}
+.ld-bot::after{top:0}.ld-bot::before{top:0;transform:scaleY(-1)}
+#loader.open .ld-half::after,#loader.open .ld-half::before{opacity:1}
+#loader.open .ld-top{transform:translate3d(0,-101%,0)}
+#loader.open .ld-bot{transform:translate3d(0,101%,0)}
+
+/* the progress line runs out from either side of the logo */
+.ld-seam{position:absolute;top:50%;height:1px;margin-top:-.5px;width:calc(50% - var(--w)/2 - 28px);transform:scaleX(0);opacity:.75;transition:opacity .5s,filter .5s,box-shadow .5s}
+.ld-sl{left:0;transform-origin:100% 50%;background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--accent) 60%,transparent) 45%,oklch(0.95 0.03 220))}
+.ld-sr{right:0;transform-origin:0 50%;background:linear-gradient(270deg,transparent,color-mix(in oklch,var(--accent) 60%,transparent) 45%,oklch(0.95 0.03 220))}
+#loader.seal .ld-seam{opacity:1;box-shadow:0 0 18px 1px color-mix(in oklch,var(--accent) 55%,transparent)}
+#loader.open .ld-seam{opacity:0;transition:opacity .2s}
+
+/* editorial details in the corners */
+.ld-corner{position:absolute;overflow:hidden;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in oklch,var(--ink) 58%,transparent);white-space:nowrap}
+.ld-corner>span{display:inline-flex;align-items:center;gap:12px;transition:transform .7s var(--ld-ease),opacity .5s}
+.ld-tl{left:var(--pad);top:30px}.ld-tr{right:var(--pad);top:30px;font-variant-numeric:tabular-nums}
+.ld-bl{left:var(--pad);bottom:36px;color:color-mix(in oklch,var(--ink) 78%,transparent)}
+#ldMsg{display:inline-block}
+#ldMsg.in{animation:ldMsg .6s var(--ease) both}
+@keyframes ldMsg{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
+.ld-count{position:absolute;right:var(--pad);bottom:22px;display:flex;align-items:flex-start;gap:10px;color:var(--ink);overflow:hidden}
+.ld-num{display:flex;font-family:var(--disp);font-stretch:112%;font-weight:700;font-size:clamp(64px,9vw,150px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;transition:transform .7s var(--ld-ease)}
+.dg{display:block;height:1em;overflow:hidden}
+.dg>span{display:flex;flex-direction:column;transition:transform .55s var(--ease);will-change:transform}
+.dg:last-child>span{transition-duration:.16s}
+.dg i{display:block;height:1em;font-style:normal;text-align:center;width:.62em}
+.ld-count small{margin-top:.9em;font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--accent);transition:opacity .4s}
+#loader.seal .ld-corner>span{transform:translateY(-120%);opacity:0}
+#loader.seal .ld-bl>span{transform:translateY(120%)}
+#loader.seal .ld-num{transform:translateY(105%)}
+#loader.seal .ld-count small{opacity:0}
+
+/* the logo: water rises inside the real JR mark */
+.ld-logo{position:absolute;left:calc(50% - var(--w)/2);top:calc(50% - var(--w)/2);width:var(--w);aspect-ratio:1;transform-origin:50% 50%;will-change:transform;transition:transform 1.2s var(--ld-ease)}
+.ld-logo::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in oklch,var(--brand) 34%,transparent),transparent);transition:opacity .6s}
+#loader.open .ld-logo::before{opacity:0}
+.ld-ghost,.ld-fill,.ld-white,.ld-shine{position:absolute;inset:0;-webkit-mask:url(logo-white.png) center/contain no-repeat;mask:url(logo-white.png) center/contain no-repeat}
+.ld-ghost{background:color-mix(in oklch,var(--ink) 10%,transparent)}
 .ld-fill{overflow:hidden}
-.ld-water{position:absolute;left:0;right:0;top:0;height:112%;transform:translate3d(0,100%,0);background:linear-gradient(180deg,oklch(0.7 0.13 234),var(--brand) 52%,oklch(0.4 0.12 258));will-change:transform}
+.ld-water{position:absolute;left:0;right:0;top:0;height:112%;transform:translate3d(0,100%,0);background:linear-gradient(180deg,oklch(0.86 0.09 214),oklch(0.66 0.14 236) 38%,var(--brand) 70%,oklch(0.42 0.13 258));will-change:transform}
 .ld-wave{position:absolute;left:0;top:-15px;width:200%;height:30px;animation:wave 2.4s linear infinite}
-.ld-wave .w1{fill:oklch(0.7 0.13 234)}
-.ld-wave .w2{fill:oklch(0.62 0.14 242);animation:wave2 3.6s linear infinite}
+.ld-wave .w1{fill:oklch(0.86 0.09 214)}
+.ld-wave .w2{fill:oklch(0.76 0.12 224);animation:wave2 3.6s linear infinite}
 @keyframes wave{to{transform:translateX(-50%)}}
 @keyframes wave2{from{transform:translateX(-25%)}to{transform:translateX(25%)}}
 .bub{position:absolute;left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid color-mix(in oklch,var(--on-brand) 78%,transparent);animation:bub var(--d) var(--dl,0s) ease-in infinite;opacity:0}
 @keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-220px) translateX(8px);opacity:0}}
-.ld-shine{background:linear-gradient(110deg,transparent 35%,color-mix(in oklch,var(--on-brand) 75%,transparent) 50%,transparent 65%);background-size:250% 100%;background-position:120% 0;opacity:0}
-#loader.exit .ld-shine{animation:shine .9s ease-out}
-@keyframes shine{0%{opacity:.9;background-position:120% 0}100%{opacity:.9;background-position:-60% 0}}
-.ld-gauge{position:relative;width:170px;margin-top:6px}
-.ld-dial{width:100%;overflow:visible}
-.ld-dial .arc-bg{fill:none;stroke:var(--hair2);stroke-width:2}
-.ld-dial .arc-fg{fill:none;stroke:var(--brand);stroke-width:2.6;stroke-linecap:round}
-.ld-dial .ticks line{stroke:color-mix(in oklch,var(--ink) 34%,transparent);stroke-width:1}
-.ld-dial .ticks line.maj{stroke:var(--ink);stroke-width:1.6}
-.ld-dial .needle{transform-box:view-box;transform-origin:100px 78px;transform:rotate(-120deg)}
-.ld-dial .needle line{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
-.ld-dial .needle circle{fill:var(--ink)}
-.ld-read{position:relative;margin-top:-4px;text-align:center;font-family:var(--disp);font-stretch:118%;font-weight:600;font-size:22px;letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.ld-read small{font-family:var(--sans);font-size:10px;letter-spacing:.24em;margin-left:6px;color:var(--muted);font-weight:700}
-.ld-cap{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+/* in flight the water turns to the white nav logo it lands on */
+.ld-white{background:oklch(0.986 0.005 240);opacity:0;transition:opacity .7s .25s}
+#loader.open .ld-white{opacity:1}
+.ld-shine{background:linear-gradient(105deg,transparent 38%,color-mix(in oklch,var(--on-brand) 85%,transparent) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;opacity:0}
+#loader.seal .ld-shine{animation:shine 1s cubic-bezier(.45,0,.2,1) forwards}
+@keyframes shine{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-40% 0}}
+
+/* quick fade: language switch and reduced motion */
+#loader.quick .ld-corner,#loader.quick .ld-count,#loader.quick .ld-seam{display:none}
+#loader.quick .ld-water{transform:translate3d(0,-6%,0)}
+#loader.gone{opacity:0;transition:opacity .55s ease}
+
+/* the page underneath: the hero settles as the halves open, and the nav logo waits for the flying one */
+html.is-loading .hero-pin{transform:scale(1.06)}
+.hero-pin{transition:transform 1.7s var(--ease)}
+html.ld-fly .brand img{visibility:hidden}
+html.is-loading nav .nl,html.is-loading nav .nr{opacity:0;transform:translateY(-10px)}
+nav .nl,nav .nr{transition:opacity .9s .5s,transform 1.1s .5s var(--ease)}
 .ld-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--accent);animation:ping 1.6s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in oklch,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
-.ld-edge{position:absolute;left:0;top:calc(100% - 1px);width:100%;height:14vh;fill:var(--bg);pointer-events:none}
-.ld-edge .ld-line{fill:none;stroke:color-mix(in oklch,var(--brand) 50%,transparent);stroke-width:2;vector-effect:non-scaling-stroke}
 
 /* ---------- hero: deep navy with sky and violet hues over a faint grid; the van card opens to full-bleed ---------- */
 .hero{position:relative;height:300vh;z-index:1}
@@ -511,6 +551,11 @@ footer .f-grid a:hover{color:var(--ink)}
   .sv-thumb{grid-column:3;grid-row:1/span 2;width:92px;height:110px;border-radius:12px}
 }
 @media (max-width:760px){
+  .ld-tr{display:none}
+  .ld-tl{left:0;right:0;text-align:center}
+  .ld-bl{left:0;right:0;bottom:auto;top:calc(50% + var(--w)/2 + 36px);text-align:center;font-size:10.5px;letter-spacing:.2em}
+  .ld-count{right:50%;transform:translateX(50%);bottom:max(28px,env(safe-area-inset-bottom))}
+  .ld-num{font-size:68px}
   body{font-size:16px}
   nav{padding:10px 14px;gap:12px}
   nav.solid{padding:8px 14px}

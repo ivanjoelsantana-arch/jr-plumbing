@@ -76,6 +76,7 @@ for (const code of codes) {
     loaderJSON: JSON.stringify(t.ui.loader),
     jsJR: JSON.stringify({ quoteTel: b.quoteTel, email: b.email, lang: code, sms: t.ui.sms }),
     ogImage: c.siteUrl + 'assets/hero-van.webp',
+    coords: b.lat.toFixed(4) + '° N · ' + Math.abs(b.lng).toFixed(4) + (code === 'fr' ? '° O' : '° W'),
     /* Google map: the listing by name and street, in the page's language; directions by coordinates */
     mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent('JR Plumbing, ' + b.street + ', ' + b.city + ', ' + b.prov) + '&z=14&hl=' + code + '&output=embed',
     mapDir: 'https://www.google.com/maps/dir/?api=1&destination=' + b.lat + ',' + b.lng,
